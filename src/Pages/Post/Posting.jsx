@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "../../Component/auth/hooks/useAuth";
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://server-sage-xi-57.vercel.app/api";
 const Posting = () => {
   const { user } = useAuth();
   const [posts, setPosts] = useState([]);

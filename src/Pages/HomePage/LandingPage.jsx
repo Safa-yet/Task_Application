@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "../../Component/auth/hooks/useAuth";
 import { Link } from "react-router";
 import Hero from "./Hero";
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://server-sage-xi-57.vercel.app/api";
 const LandingPage = () => {
   const { user } = useAuth();
   const [request, setRequest] = useState(null);
