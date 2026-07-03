@@ -1,31 +1,45 @@
 import { createBrowserRouter } from "react-router";
 import MainLayout from "../layout/MainLayout";
 import LandingPage from "../Pages/HomePage/LandingPage";
-import AdminPortal from "../Pages/Portal/AdminPortal";
-import SignUp from "../Component/auth/Singup/SignUp";
-import SignIn from "../Component/auth/Signin/SignIn";
+import SignUp from "../Component/auth/Singup/Signup";
+import SignIn from "../Component/auth/Singin/SignIn";
+import Dashboard from "../Pages/Dashoard/Dashboard";
+import Posting from "../Pages/Post/Posting";
+import ProtectedRoute from "./ProtectedRoute";
 
 export const router = createBrowserRouter([
   {
     path: "/",
-    Component :MainLayout,
+    Component: MainLayout,
     children: [
       {
         index: true,
-        Component : LandingPage
+        Component: LandingPage,
       },
       {
-        path : '/admin/portal',
-        Component : AdminPortal
+        path: "/dashboard",
+        element: (
+          <ProtectedRoute allowedRoles={["Admin"]}>
+            <Dashboard />
+          </ProtectedRoute>
+        ),
       },
       {
-        path: '/auth/signup',
-        Component : SignUp
+        path: "/auth/signup",
+        Component: SignUp,
       },
       {
-        path: "/auth/signin,",
-        Component : SignIn
-      }
-    ]
+        path: "/auth/signin",
+        Component: SignIn,
+      },
+      {
+        path: "/posting",
+        element: (
+          <ProtectedRoute allowedRoles={["Manager", "Admin"]}>
+            <Posting />
+          </ProtectedRoute>
+        ),
+      },
+    ],
   },
 ]);
